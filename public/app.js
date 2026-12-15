@@ -11,8 +11,7 @@
   function createEmptyState() {
     return {
       cdlFiles: [], // Up to 2 files (Front & Back, or 1 combined PDF/image)
-      mvrFile: null,
-      mvrMode: 'upload', // 'upload' | 'pull'
+      medicalCardFile: null,
       isSubmitting: false,
       objectUrls: [],
     };
@@ -37,15 +36,10 @@
     cdlAddMoreBtn: document.getElementById('cdlAddMoreBtn'),
     cdlError: document.getElementById('cdlError'),
 
-    mvrModeUploadBtn: document.getElementById('mvrModeUploadBtn'),
-    mvrModePullBtn: document.getElementById('mvrModePullBtn'),
-    mvrStatusTag: document.getElementById('mvrStatusTag'),
-    mvrUploadSection: document.getElementById('mvrUploadSection'),
-    mvrPullNotice: document.getElementById('mvrPullNotice'),
-    mvrDropZone: document.getElementById('mvrDropZone'),
-    mvrInput: document.getElementById('mvrInput'),
-    mvrFileList: document.getElementById('mvrFileList'),
-    mvrError: document.getElementById('mvrError'),
+    medicalCardDropZone: document.getElementById('medicalCardDropZone'),
+    medicalCardInput: document.getElementById('medicalCardInput'),
+    medicalCardFileList: document.getElementById('medicalCardFileList'),
+    medicalCardError: document.getElementById('medicalCardError'),
 
     notes: document.getElementById('notes'),
 
@@ -73,12 +67,11 @@
     els.phone.value = '';
     els.notes.value = '';
     els.cdlInput.value = '';
-    els.mvrInput.value = '';
+    els.medicalCardInput.value = '';
 
     clearAllErrors();
-    setMvrMode('upload');
     renderCdlFiles();
-    renderMvrFile();
+    renderMedicalCardFile();
     setSubmitting(false);
 
     els.successView.classList.add('hidden');
@@ -114,7 +107,7 @@
     const mime = (file.type || '').toLowerCase();
 
     if (!ALLOWED_EXTENSIONS.has(ext) && !ALLOWED_MIMES.has(mime)) {
-      return `"${file.name}" is not supported. Please use .jpg, .png, or .pdf.`;
+      return `"${file.name}" is not supported. Use JPG, PNG, or PDF.`;
     }
     if (file.size === 0) {
       return `"${file.name}" appears to be empty.`;
@@ -147,7 +140,7 @@
     clearFieldError(els.fullName, els.fullNameError);
     clearFieldError(els.phone, els.phoneError);
     clearFieldError(els.cdlDropZone, els.cdlError);
-    clearFieldError(els.mvrDropZone, els.mvrError);
+    clearFieldError(els.medicalCardDropZone, els.medicalCardError);
   }
 
   function showBannerError(message) {
@@ -253,24 +246,24 @@
     }
   }
 
-  function renderMvrFile() {
-    els.mvrFileList.innerHTML = '';
+  function renderMedicalCardFile() {
+    els.medicalCardFileList.innerHTML = '';
 
-    if (!state.mvrFile) {
-      els.mvrFileList.classList.add('hidden');
-      els.mvrDropZone.classList.remove('hidden');
+    if (!state.medicalCardFile) {
+      els.medicalCardFileList.classList.add('hidden');
+      els.medicalCardDropZone.classList.remove('hidden');
       return;
     }
 
-    els.mvrFileList.classList.remove('hidden');
-    els.mvrDropZone.classList.add('hidden');
+    els.medicalCardFileList.classList.remove('hidden');
+    els.medicalCardDropZone.classList.add('hidden');
 
-    const chip = createFileChip(state.mvrFile, 'MVR READY', () => {
-      state.mvrFile = null;
-      els.mvrInput.value = '';
-      renderMvrFile();
+    const chip = createFileChip(state.medicalCardFile, 'MEDICAL CARD READY', () => {
+      state.medicalCardFile = null;
+      els.medicalCardInput.value = '';
+      renderMedicalCardFile();
     });
-    els.mvrFileList.appendChild(chip);
+    els.medicalCardFileList.appendChild(chip);
   }
 
   function handleCdlSelection(fileList) {
@@ -297,49 +290,20 @@
     renderCdlFiles();
   }
 
-  function handleMvrSelection(fileList) {
-    clearFieldError(els.mvrDropZone, els.mvrError);
+  function handleMedicalCardSelection(fileList) {
+    clearFieldError(els.medicalCardDropZone, els.medicalCardError);
     const file = (fileList || [])[0];
     if (!file) return;
 
     const err = validateFile(file);
     if (err) {
-      showFieldError(els.mvrDropZone, els.mvrError, err);
+      showFieldError(els.medicalCardDropZone, els.medicalCardError, err);
       return;
     }
 
-    state.mvrFile = file;
-    els.mvrInput.value = '';
-    renderMvrFile();
-  }
-
-  function setMvrMode(mode) {
-    state.mvrMode = mode;
-    clearFieldError(els.mvrDropZone, els.mvrError);
-
-    if (mode === 'pull') {
-      els.mvrModePullBtn.classList.add('active');
-      els.mvrModePullBtn.setAttribute('aria-selected', 'true');
-      els.mvrModeUploadBtn.classList.remove('active');
-      els.mvrModeUploadBtn.setAttribute('aria-selected', 'false');
-
-      els.mvrUploadSection.classList.add('hidden');
-      els.mvrPullNotice.classList.remove('hidden');
-
-      els.mvrStatusTag.textContent = 'Carrier Pull';
-      els.mvrStatusTag.className = 'optional-tag';
-    } else {
-      els.mvrModeUploadBtn.classList.add('active');
-      els.mvrModeUploadBtn.setAttribute('aria-selected', 'true');
-      els.mvrModePullBtn.classList.remove('active');
-      els.mvrModePullBtn.setAttribute('aria-selected', 'false');
-
-      els.mvrUploadSection.classList.remove('hidden');
-      els.mvrPullNotice.classList.add('hidden');
-
-      els.mvrStatusTag.textContent = 'Required';
-      els.mvrStatusTag.className = 'required-tag';
-    }
+    state.medicalCardFile = file;
+    els.medicalCardInput.value = '';
+    renderMedicalCardFile();
   }
 
   function bindDropZone(zoneEl, inputEl, onFiles) {
@@ -411,16 +375,16 @@
       showFieldError(
         els.cdlDropZone,
         els.cdlError,
-        'Please upload your CDL (Front & Back images or PDF).'
+        'Please upload your CDL Front & Back.'
       );
       isValid = false;
     }
 
-    if (state.mvrMode === 'upload' && !state.mvrFile) {
+    if (!state.medicalCardFile) {
       showFieldError(
-        els.mvrDropZone,
-        els.mvrError,
-        'Please upload your MVR or select "Pull My MVR For Me".'
+        els.medicalCardDropZone,
+        els.medicalCardError,
+        'Please upload your Medical Card.'
       );
       isValid = false;
     }
@@ -452,25 +416,18 @@
     appendSummaryRow(els.submissionSummary, 'Phone', data.phone);
 
     const cdlNames = (data.cdlUploaded || []).map((f) => f.originalName).join(', ');
-    appendSummaryRow(els.submissionSummary, 'CDL Uploaded', cdlNames || 'Received');
+    appendSummaryRow(els.submissionSummary, 'CDL', cdlNames || 'Received');
 
-    const mvrSummary =
-      data.mvrMode === 'pull'
-        ? 'Requested Carrier MVR Pull'
-        : data.mvrUploaded
-          ? data.mvrUploaded.originalName
-          : 'Received';
-    appendSummaryRow(els.submissionSummary, 'MVR', mvrSummary);
+    const medicalCardSummary = data.medicalCardUploaded
+      ? data.medicalCardUploaded.originalName
+      : 'Received';
+    appendSummaryRow(els.submissionSummary, 'Medical Card', medicalCardSummary);
 
     if (data.notes) {
       appendSummaryRow(els.submissionSummary, 'Notes', data.notes);
     }
 
-    appendSummaryRow(
-      els.submissionSummary,
-      'Status',
-      'New Lead · Logged to Recruiting Desk'
-    );
+    appendSummaryRow(els.submissionSummary, 'Status', 'New Lead');
 
     els.formView.classList.add('hidden');
     els.successView.classList.remove('hidden');
@@ -491,15 +448,14 @@
       const formData = new FormData();
       formData.append('fullName', els.fullName.value.trim());
       formData.append('phone', els.phone.value.trim());
-      formData.append('mvrMode', state.mvrMode);
       formData.append('notes', els.notes.value.trim());
 
       state.cdlFiles.forEach((file) => {
         formData.append('cdlFiles', file, file.name);
       });
 
-      if (state.mvrMode === 'upload' && state.mvrFile) {
-        formData.append('mvrFile', state.mvrFile, state.mvrFile.name);
+      if (state.medicalCardFile) {
+        formData.append('medicalCardFile', state.medicalCardFile, state.medicalCardFile.name);
       }
 
       const response = await fetch('/api/submit', {
@@ -538,14 +494,11 @@
     });
 
     bindDropZone(els.cdlDropZone, els.cdlInput, handleCdlSelection);
-    bindDropZone(els.mvrDropZone, els.mvrInput, handleMvrSelection);
+    bindDropZone(els.medicalCardDropZone, els.medicalCardInput, handleMedicalCardSelection);
 
     els.cdlAddMoreBtn.addEventListener('click', () => {
       els.cdlInput.click();
     });
-
-    els.mvrModeUploadBtn.addEventListener('click', () => setMvrMode('upload'));
-    els.mvrModePullBtn.addEventListener('click', () => setMvrMode('pull'));
 
     els.form.addEventListener('submit', handleSubmit);
     els.resetAppBtn.addEventListener('click', resetAllState);

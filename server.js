@@ -12,7 +12,7 @@ const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
     fileSize: MAX_FILE_SIZE_BYTES,
-    files: 3, // Up to 2 CDL files + 1 MVR file
+    files: 3, // Up to 2 CDL files + 1 Medical Card file
     fields: 10,
   },
 });
@@ -43,7 +43,7 @@ app.get('/api/health', (_req, res) => {
 
 const uploadFields = upload.fields([
   { name: 'cdlFiles', maxCount: 2 },
-  { name: 'mvrFile', maxCount: 1 },
+  { name: 'medicalCardFile', maxCount: 1 },
 ]);
 
 app.post('/api/submit', (req, res) => {
@@ -70,7 +70,7 @@ app.post('/api/submit', (req, res) => {
     const result = await processDriverSubmission({
       fields: req.body || {},
       cdlFiles: req.files?.cdlFiles || [],
-      mvrFiles: req.files?.mvrFile || [],
+      medicalCardFiles: req.files?.medicalCardFile || [],
     });
 
     return res.status(result.status).json(result.body);

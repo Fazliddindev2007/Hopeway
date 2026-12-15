@@ -14,7 +14,7 @@ function parseMultipart(req) {
 
     const fields = {};
     const cdlFiles = [];
-    const mvrFiles = [];
+    const medicalCardFiles = [];
     let fileLimitExceeded = false;
 
     busboy.on('field', (name, value) => {
@@ -44,8 +44,8 @@ function parseMultipart(req) {
         };
         if (fieldname === 'cdlFiles') {
           cdlFiles.push(fileObj);
-        } else if (fieldname === 'mvrFile') {
-          mvrFiles.push(fileObj);
+        } else if (fieldname === 'medicalCardFile') {
+          medicalCardFiles.push(fileObj);
         }
       });
     });
@@ -56,7 +56,7 @@ function parseMultipart(req) {
         reject(new Error('LIMIT_FILE_SIZE'));
         return;
       }
-      resolve({ fields, cdlFiles, mvrFiles });
+      resolve({ fields, cdlFiles, medicalCardFiles });
     });
 
     req.pipe(busboy);

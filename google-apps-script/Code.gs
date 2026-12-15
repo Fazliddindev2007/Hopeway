@@ -2,7 +2,7 @@
  * Hopeway Driver Hub — Google Apps Script Webhook (Code.gs)
  *
  * Receives driver onboarding submissions from your backend (/api/submit),
- * saves CDL & MVR files into Google Drive with shareable link access,
+ * saves CDL & Medical Card files into Google Drive with shareable link access,
  * and logs each driver row into Google Sheets.
  *
  * SETUP:
@@ -27,7 +27,7 @@ const REQUIRED_HEADERS = [
   'Driver Full Name',
   'Phone Number',
   'CDL File Link',
-  'MVR File Link',
+  'Medical Card Link',
   'Notes',
   'Status',
 ];
@@ -122,11 +122,11 @@ function doPost(e) {
     });
     const cdlCellText = cdlUrls.join('\n');
 
-    // 2. Save MVR file to Google Drive (or record carrier pull request)
-    let mvrCellText = 'Requested Carrier MVR Pull';
-    if (payload.mvrMode !== 'pull' && payload.mvrFile && payload.mvrFile.base64Data) {
-      mvrCellText = saveBase64FileToDrive_(folder, payload.mvrFile);
+    // 2. Save Medical Card file to Google Drive
+    if (!payload.medicalCardFile || !payload.medicalCardFile.base64Data) {
+      return jsonResponse_({ ok: false, error: 'No Medical Card file provided.' });
     }
+    const medicalCardCellText = saveBase64FileToDrive_(folder, payload.medicalCardFile);
 
     // 3. Append row to Google Sheet
     const tz = spreadsheet.getSpreadsheetTimeZone() || Session.getScriptTimeZone();
@@ -138,7 +138,7 @@ function doPost(e) {
       payload.fullName || '',
       payload.phone || '',
       cdlCellText,
-      mvrCellText,
+      medicalCardCellText,
       payload.notes || '',
       'New Lead',
     ]);
@@ -148,7 +148,7 @@ function doPost(e) {
       submissionId: submissionId,
       timestamp: formattedTimestamp,
       cdlLinks: cdlUrls,
-      mvrLink: mvrCellText,
+      medicalCardLink: medicalCardCellText,
     });
   } catch (err) {
     return jsonResponse_({

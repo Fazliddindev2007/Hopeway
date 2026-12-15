@@ -65,8 +65,7 @@
             <span class="eyebrow">QUICK ONBOARDING</span>
             <h1 class="card-title">Submit Driver Documents</h1>
             <p class="card-subtitle">
-              Upload your CDL and MVR in under 60 seconds. Direct, secure delivery to Hopeway
-              Recruiting.
+              Upload your CDL and Medical Card in under 60 seconds.
             </p>
           </div>
 
@@ -127,19 +126,17 @@
             <!-- 3. CDL Upload -->
             <div class="field-group">
               <div class="field-label">
-                <span>CDL (Commercial Driver’s License)</span>
+                <span>CDL</span>
                 <span class="required-tag">Required</span>
               </div>
-              <p class="field-hint">
-                Upload Front &amp; Back photos or PDF (.jpg, .png, .pdf · max 10 MB each)
-              </p>
+              <p class="field-hint">Front &amp; Back (JPG, PNG, PDF · max 10 MB)</p>
 
               <div
                 id="cdlDropZone"
                 class="upload-zone"
                 tabindex="0"
                 role="button"
-                aria-label="Upload CDL Front and Back images or PDF"
+                aria-label="Upload CDL Front and Back"
               >
                 <input
                   type="file"
@@ -167,8 +164,7 @@
                     </svg>
                   </div>
                   <div class="upload-copy">
-                    <span class="upload-cta">Tap to take photo or choose file</span>
-                    <span class="upload-sub">or drag &amp; drop Front / Back CDL here</span>
+                    <span class="upload-cta">Upload CDL Front &amp; Back</span>
                   </div>
                 </div>
               </div>
@@ -180,100 +176,59 @@
               <p id="cdlError" class="field-error hidden"></p>
             </div>
 
-            <!-- 4. MVR Upload + Optional Pull Toggle -->
+            <!-- 4. Medical Card Upload -->
             <div class="field-group">
               <div class="field-label">
-                <span>MVR (Motor Vehicle Record)</span>
-                <span id="mvrStatusTag" class="required-tag">Required</span>
+                <span>Medical Card</span>
+                <span class="required-tag">Required</span>
               </div>
+              <p class="field-hint">
+                DOT Medical Examiner's Certificate (PDF, JPG, PNG · max 10 MB)
+              </p>
 
-              <div class="segmented-toggle" role="tablist" aria-label="MVR submission method">
-                <button
-                  type="button"
-                  id="mvrModeUploadBtn"
-                  class="segment-btn active"
-                  role="tab"
-                  aria-selected="true"
-                >
-                  I Have My MVR File
-                </button>
-                <button
-                  type="button"
-                  id="mvrModePullBtn"
-                  class="segment-btn"
-                  role="tab"
-                  aria-selected="false"
-                >
-                  Pull My MVR For Me
-                </button>
-              </div>
-
-              <div id="mvrUploadSection">
-                <p class="field-hint">Upload your Motor Vehicle Record (.pdf, .jpg, .png · max 10 MB)</p>
-                <div
-                  id="mvrDropZone"
-                  class="upload-zone"
-                  tabindex="0"
-                  role="button"
-                  aria-label="Upload MVR document"
-                >
-                  <input
-                    type="file"
-                    id="mvrInput"
-                    class="visually-hidden"
-                    accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"
-                  />
-                  <div class="upload-prompt" id="mvrPrompt">
-                    <div class="upload-icon-wrap" aria-hidden="true">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                        <path
-                          d="M14 3.5H7.5C6.1 3.5 5 4.6 5 6V18C5 19.4 6.1 20.5 7.5 20.5H16.5C17.9 20.5 19 19.4 19 18V8.5L14 3.5Z"
-                          stroke="currentColor"
-                          stroke-width="1.8"
-                          stroke-linejoin="round"
-                        />
-                        <path
-                          d="M14 3.5V8.5H19"
-                          stroke="currentColor"
-                          stroke-width="1.8"
-                          stroke-linejoin="round"
-                        />
-                        <path
-                          d="M9 13.5H15M9 16.5H13"
-                          stroke="currentColor"
-                          stroke-width="1.8"
-                          stroke-linecap="round"
-                        />
-                      </svg>
-                    </div>
-                    <div class="upload-copy">
-                      <span class="upload-cta">Tap to upload MVR file</span>
-                      <span class="upload-sub">or drag &amp; drop PDF, JPG, or PNG here</span>
-                    </div>
+              <div
+                id="medicalCardDropZone"
+                class="upload-zone"
+                tabindex="0"
+                role="button"
+                aria-label="Upload Medical Card"
+              >
+                <input
+                  type="file"
+                  id="medicalCardInput"
+                  class="visually-hidden"
+                  accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"
+                />
+                <div class="upload-prompt" id="medicalCardPrompt">
+                  <div class="upload-icon-wrap" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M14 3.5H7.5C6.1 3.5 5 4.6 5 6V18C5 19.4 6.1 20.5 7.5 20.5H16.5C17.9 20.5 19 19.4 19 18V8.5L14 3.5Z"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M14 3.5V8.5H19"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M9 13.5H15M9 16.5H13"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </div>
+                  <div class="upload-copy">
+                    <span class="upload-cta">Upload Medical Card</span>
                   </div>
                 </div>
-                <div id="mvrFileList" class="file-list hidden" aria-live="polite"></div>
               </div>
-
-              <div id="mvrPullNotice" class="info-callout hidden">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" />
-                  <path
-                    d="M12 10.5V16.5M12 7.8H12.01"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  />
-                </svg>
-                <div>
-                  <strong>No MVR on hand? No problem.</strong>
-                  <span>
-                    We’ll mark your application for carrier MVR verification and send you a quick
-                    consent link after reviewing your CDL.
-                  </span>
-                </div>
-              </div>
-              <p id="mvrError" class="field-error hidden"></p>
+              <div id="medicalCardFileList" class="file-list hidden" aria-live="polite"></div>
+              <p id="medicalCardError" class="field-error hidden"></p>
             </div>
 
             <!-- 5. Additional Notes (Optional) -->
@@ -289,7 +244,7 @@
                 rows="2"
                 maxlength="1000"
                 autocomplete="off"
-                placeholder="e.g., Freightliner Cascadia preference, Solo/Team, or start availability"
+                placeholder="Freightliner Cascadia preference, Solo/Team, or start date"
               ></textarea>
             </div>
 
@@ -317,7 +272,7 @@
                   stroke-linecap="round"
                 />
               </svg>
-              <span>Encrypted upload · No account required · Instant recruiter notification</span>
+              <span>Encrypted upload · No account required</span>
             </p>
           </form>
         </div>
@@ -338,8 +293,7 @@
           <span class="status-pill-green">VERIFIED SUBMISSION</span>
           <h2 class="success-title">Documents Received!</h2>
           <p class="success-subtitle">
-            Thank you. Your onboarding packet has been securely logged with the Hopeway Recruiting
-            desk.
+            Your CDL and Medical Card have been sent to Hopeway Recruiting.
           </p>
 
           <div class="summary-card" id="submissionSummary"></div>
